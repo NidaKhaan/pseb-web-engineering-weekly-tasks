@@ -14,11 +14,12 @@ Topics:
 ## Progress
 
 - [x] Lecture attended
-- [x] Topics recorded
-- [ ] Notes organized
-- [ ] Classroom activities organized
+- [x] Python topics documented
+- [x] Python lecture notes organized
+- [x] Service Order System assignment completed
+- [x] Assignment tested
+- [x] Assignment documented
 - [ ] Independent practice added
-- [ ] Assignment completed
 
 ## Contents
 
