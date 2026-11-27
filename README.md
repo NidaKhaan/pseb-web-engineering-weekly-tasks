@@ -91,13 +91,11 @@ Topics to document and practice:
 - Basic Git commands
 
 Progress:
-
 - [x] Lecture attended
-- [x] Topic list recorded
-- [ ] Python notes organized
-- [ ] Classroom activities organized
+- [x] Python notes organized
+- [x] Service Order System assignment completed
+- [x] Assignment tested
 - [ ] Independent practice added
-- [ ] Service Order System assignment completed
 
 [Explore Week 02](./week-02-python/README.md)
 
