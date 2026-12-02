@@ -28,3 +28,31 @@ Topics:
 - `lecture-02-understanding-python/resources/` — Instructor resources
 - `practice/` — Independent Python practice
 - `assignments/` — Weekly assignments
+
+### Lecture 03 — Python OOP and Django
+
+Topics:
+- Python loops
+- Virtual environments
+- Collection data types
+- Classes and objects
+- Encapsulation
+- Inheritance
+- Polymorphism
+- Abstraction
+- Constructors and self
+- Exception handling
+- Django introduction
+- DBMS and ER diagrams
+
+Progress:
+
+- [x] Lecture attended
+- [x] Lecture topics documented
+- [ ] Bank Account activity
+- [ ] Vehicle Inheritance activity
+- [ ] Shopping System ER diagram
+- [ ] Navicat database implementation
+
+[Lecture 03 Notes](./lecture-03-python-oop-and-django/notes/python-oop-and-django.md)
+
