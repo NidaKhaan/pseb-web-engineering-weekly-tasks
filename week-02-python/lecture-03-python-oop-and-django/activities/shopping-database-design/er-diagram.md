@@ -1,94 +1,39 @@
-
 # Shopping Management System — ER Diagram
 
-## 1. Database Relationship Diagram
+## 1. Entity Relationship Diagram
 
-The following diagram illustrates the entities and their relationships.
+The following diagram represents the database structure of the Shopping Management System, including its entities, attributes, primary keys, foreign keys, and relationships.
 
-```text
-+-------------------+
-|     CUSTOMERS     |
-+-------------------+
-| PK customer_id    |
-|    name           |
-|    email          |
-|    phone          |
-+-------------------+
-         |
-         | 1
-         |
-         | N
-+-------------------+
-|      ORDERS       |
-+-------------------+
-| PK order_id       |
-| FK customer_id   |
-|    order_date     |
-|    total_amount   |
-+-------------------+
-         |
-         | 1
-         |
-         | N
-+-------------------+
-|    ORDER_ITEMS    |
-+-------------------+
-| PK item_id        |
-| FK order_id       |
-| FK product_id     |
-|    quantity       |
-|    unit_price     |
-+-------------------+
-         |
-         | N
-         |
-         | 1
-+-------------------+
-|     PRODUCTS      |
-+-------------------+
-| PK product_id     |
-|    product_name   |
-|    price          |
-| FK category_id    |
-+-------------------+
-         |
-         | N
-         |
-         | 1
-+-------------------+
-|    CATEGORIES     |
-+-------------------+
-| PK category_id    |
-|    category_name  |
-+-------------------+
+![Shopping System ER Diagram](./er-diagram.png)
 
-```
-
-## 2. Entities
+## 2. Entities Description
 
 | Entity | Description |
 |---|---|
-| Customers | Stores customer information |
-| Orders | Stores customer orders |
-| Order_Items | Stores products included in orders |
-| Products | Stores product information |
-| Categories | Stores product categories |
+| Customers | Stores customer details. |
+| Categories | Stores product categories. |
+| Products | Stores available products. |
+| Orders | Stores customer orders. |
+| Order_Items | Stores products included in each order. |
 
 ## 3. Relationships
 
-1. One customer can place multiple orders.
-2. One order can contain multiple order items.
-3. One product can appear in multiple order items.
-4. One category can contain multiple products.
+1. Customers → Orders: One customer can place multiple orders.
+2. Categories → Products: One category can contain multiple products.
+3. Orders → Order_Items: One order can contain multiple items.
+4. Products → Order_Items: One product can appear in multiple order items.
 
 ## 4. Database Keys
 
-- PK = Primary Key: Uniquely identifies a record.
-- FK = Foreign Key: Connects related tables.
+- **Primary Key (PK):** Uniquely identifies each record.
+- **Foreign Key (FK):** Connects one table to another table.
 
-## 5. Database Information
+## 5. Database Design Summary
 
-- Database: shopping_system
-- DBMS: MySQL
-- Tool: Navicat
-- Database Type: Relational Database
+The Shopping Management System uses a relational database structure. The Order_Items table connects Orders and Products, resolving their many-to-many relationship.
+
+**Database:** shopping_system  
+**Tool:** Navicat  
+**DBMS:** MySQL
+
+
