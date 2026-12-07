@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Education Management System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'academies/css/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="{% url 'department_list' %}">Departments</a>
+            <a href="{% url 'employee_list' %}">Employees</a>
+            <a href="/admin/">Admin Panel</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>Education Management System &copy; 2026</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends 'academies/base.html' %}
+
+{% block title %}Dashboard | Education Management System{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Education Management System</h1>
+    <p>Welcome to your central management dashboard.</p>
+</div>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Departments</h3>
+        <p>{{ department_count }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Employees</h3>
+        <p>{{ employee_count }}</p>
+    </div>
+
+</div>
+
+{% endblock %}
