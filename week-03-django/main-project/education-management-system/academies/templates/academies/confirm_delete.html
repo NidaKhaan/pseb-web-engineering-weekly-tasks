@@ -1,0 +1,37 @@
+
+{% extends 'academies/base.html' %}
+
+{% block title %}{{ title }} | Education Management System{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>{{ title }}</h1>
+    <p>Please review this action before continuing.</p>
+</div>
+
+<div class="form-container">
+    <h3>Are you sure you want to delete "{{ object }}"?</h3>
+
+    <p>This action cannot be undone.</p>
+
+    {% if title == 'Delete Department' %}
+        <p><strong>Warning:</strong> Deleting this department will also delete all employees assigned to it.</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+
+            {% if title == 'Delete Department' %}
+                <a href="{% url 'department_list' %}" class="btn btn-secondary">Cancel</a>
+            {% else %}
+                <a href="{% url 'employee_list' %}" class="btn btn-secondary">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+{% endblock %}

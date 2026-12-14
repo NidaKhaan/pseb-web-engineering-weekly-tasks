@@ -1,0 +1,26 @@
+{% extends 'academies/base.html' %}
+
+{% block title %}{{ title }} | EduManage{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5">
+                <h3 class="fw-bold mb-1">{{ title }}</h3>
+                <p class="text-secondary small mb-4">Fill in the employee details below.</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-success fw-semibold px-4">Save Employee</button>
+                        <a href="{% url 'employee_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
