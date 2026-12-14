@@ -1,26 +1,469 @@
 {% extends 'academies/base.html' %}
+{% load static %}
 
-{% block title %}Dashboard | Education Management System{% endblock %}
+{% block title %}Dashboard | EduManage{% endblock %}
 
 {% block content %}
+<style>
+    /* Dashboard Styling */
+    .dashboard-container {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #1e293b;
+    }
 
-<div class="page-header">
-    <h1>Education Management System</h1>
-    <p>Welcome to your central management dashboard.</p>
-</div>
+    /* Welcome Hero Section */
+    .dashboard-welcome-hero {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        padding: 2.5rem;
+        overflow: hidden;
+    }
+    .welcome-badge {
+        display: inline-flex;
+        align-items: center;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        padding: 0.35rem 0.85rem;
+        border-radius: 50px;
+    }
+    .welcome-sub-badge {
+        font-size: 0.75rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+    .hero-heading {
+        color: #0f172a;
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    .hero-text {
+        color: #64748b;
+        font-size: 1.05rem;
+        line-height: 1.6;
+        max-width: 520px;
+    }
+    .hero-btn {
+        background: #2563eb;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 0.6rem 1.25rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .hero-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        color: #ffffff;
+    }
+    .hero-illustration-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 180px;
+    }
+    .hero-illustration {
+        max-width: 100%;
+        height: auto;
+        max-height: 230px;
+        object-fit: contain;
+    }
 
-<div class="stats-container">
+    /* Statistics Cards */
+    .stat-card-custom {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        transition: all 0.2s ease;
+        padding: 1.75rem;
+    }
+    .stat-card-custom:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+    .stat-icon-wrapper {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .stat-icon-dept {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+    .stat-icon-emp {
+        background: #ecfdf5;
+        color: #059669;
+    }
+    .stat-title {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: #64748b;
+    }
+    .stat-number {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.1;
+    }
+    .stat-subtext {
+        font-size: 0.85rem;
+        color: #64748b;
+    }
+    .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 50px;
+        background: #f1f5f9;
+        color: #475569;
+    }
+    .stat-pill-active {
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+    .action-link {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #2563eb;
+        text-decoration: none;
+        transition: color 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+    .action-link:hover {
+        color: #1d4ed8;
+        text-decoration: underline;
+    }
 
-    <div class="stat-card">
-        <h3>Total Departments</h3>
-        <p>{{ department_count }}</p>
+    /* Management Center Cards */
+    .section-title {
+        color: #0f172a;
+        font-weight: 800;
+    }
+    .management-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        transition: all 0.25s ease;
+    }
+    .management-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+    .manage-badge-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .manage-dept-badge {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+    .manage-emp-badge {
+        background: #ecfdf5;
+        color: #059669;
+    }
+    .card-heading {
+        color: #0f172a;
+        font-weight: 700;
+        font-size: 1.15rem;
+    }
+    .card-desc {
+        color: #64748b;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+    .btn-dept-action {
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 0.55rem 1.1rem;
+        font-size: 0.9rem;
+        transition: all 0.15s ease;
+    }
+    .btn-dept-action:hover {
+        background: #1d4ed8;
+        color: #ffffff;
+    }
+    .btn-emp-action {
+        background: #10b981;
+        color: #ffffff;
+        border: none;
+        font-weight: 600;
+        border-radius: 8px;
+        padding: 0.55rem 1.1rem;
+        font-size: 0.9rem;
+        transition: all 0.15s ease;
+    }
+    .btn-emp-action:hover {
+        background: #059669;
+        color: #ffffff;
+    }
+
+    /* System Info Banner */
+    .system-info-banner {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+    }
+    .info-circle-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #dbeafe;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+</style>
+
+<div class="dashboard-container py-3">
+
+    <!-- Welcome Hero Section -->
+    <div class="dashboard-welcome-hero mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7 col-md-12">
+                <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+                    <span class="welcome-badge">EDUMANAGE WORKSPACE</span>
+                    <span class="welcome-sub-badge">• Management Portal • Administration</span>
+                </div>
+                <h1 class="hero-heading mb-3">Welcome to EduManage</h1>
+                <p class="hero-text mb-4">
+                    Manage your institution's departments and employee records from one central dashboard.
+                </p>
+                <a href="#management-center" class="hero-btn shadow-sm">
+                    Get Started
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="col-lg-5 col-md-12 hero-illustration-container">
+                <!-- Main Hero Illustration Asset -->
+                <img src="{% static 'academies/images/edumanage-hero.png' %}" alt="EduManage Workspace Illustration" class="hero-illustration img-fluid">
+            </div>
+        </div>
     </div>
 
-    <div class="stat-card">
-        <h3>Total Employees</h3>
-        <p>{{ employee_count }}</p>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+
+        <!-- Total Departments Card -->
+        <div class="col-md-6">
+            <div class="stat-card-custom">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon-wrapper stat-icon-dept">
+                        <!-- Department Icon -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="9" y1="3" x2="9" y2="21"/>
+                            <line x1="15" y1="3" x2="15" y2="21"/>
+                            <line x1="3" y1="9" x2="21" y2="9"/>
+                            <line x1="3" y1="15" x2="21" y2="15"/>
+                        </svg>
+                    </div>
+                    <span class="stat-pill stat-pill-active">Active</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-end mb-3">
+                    <div>
+                        <p class="stat-title mb-1">TOTAL DEPARTMENTS</p>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h2 class="stat-number mb-0">{{ department_count }}</h2>
+                            <span class="stat-subtext">Registered departments</span>
+                        </div>
+                    </div>
+                    <!-- Micro Mini Sparkline -->
+                    <div class="mini-sparkline" style="width: 70px; height: 24px;">
+                        <svg viewBox="0 0 70 24" fill="none" stroke="#2563eb" stroke-width="2">
+                            <path d="M0 18 Q15 6, 35 12 T70 4" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <hr class="my-3 text-muted opacity-25">
+
+                <a href="{% url 'department_list' %}" class="action-link">
+                    View Departments →
+                </a>
+            </div>
+        </div>
+
+        <!-- Total Employees Card -->
+        <div class="col-md-6">
+            <div class="stat-card-custom">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="stat-icon-wrapper stat-icon-emp">
+                        <!-- Employees Icon -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <span class="stat-pill">Updated</span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-end mb-3">
+                    <div>
+                        <p class="stat-title mb-1">TOTAL EMPLOYEES</p>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h2 class="stat-number mb-0">{{ employee_count }}</h2>
+                            <span class="stat-subtext">Registered employees</span>
+                        </div>
+                    </div>
+                    <!-- Micro Mini Sparkline -->
+                    <div class="mini-sparkline" style="width: 70px; height: 24px;">
+                        <svg viewBox="0 0 70 24" fill="none" stroke="#10b981" stroke-width="2">
+                            <path d="M0 20 Q15 15, 35 12 T70 6" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <hr class="my-3 text-muted opacity-25">
+
+                <a href="{% url 'employee_list' %}" class="action-link text-success">
+                    View Employees →
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Management Section -->
+    <div id="management-center" class="mb-4 pt-2">
+        <div class="mb-4">
+            <h4 class="section-title mb-1">Management Center</h4>
+            <p class="text-secondary mb-0">
+                Access and manage your institution's records.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Department Management -->
+            <div class="col-md-6">
+                <div class="card management-card h-100 border-0">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="manage-badge-icon manage-dept-badge mb-3">
+                                <!-- Department Icon -->
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10"/>
+                                    <path d="M22 4H2"/>
+                                    <path d="M6 10v4"/>
+                                    <path d="M10 10v4"/>
+                                    <path d="M14 10v4"/>
+                                    <path d="M18 10v4"/>
+                                </svg>
+                            </div>
+
+                            <h5 class="card-heading mb-2">Department Management</h5>
+
+                            <p class="card-desc mb-4">
+                                View registered departments, update department information, and manage existing records.
+                            </p>
+                        </div>
+
+                        <div class="mt-auto">
+                            <a href="{% url 'department_list' %}" class="btn btn-dept-action d-inline-flex align-items-center gap-2">
+                                Manage Departments
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Management -->
+            <div class="col-md-6">
+                <div class="card management-card h-100 border-0">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="manage-badge-icon manage-emp-badge mb-3">
+                                <!-- Employee Management Icon -->
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                    <path d="M7 16c0-1.5 1.5-2.5 5-2.5s5 1 5 2.5"/>
+                                </svg>
+                            </div>
+
+                            <h5 class="card-heading mb-2">Employee Management</h5>
+
+                            <p class="card-desc mb-4">
+                                Access employee records, review department assignments, and update employee information.
+                            </p>
+                        </div>
+
+                        <div class="mt-auto">
+                            <a href="{% url 'employee_list' %}" class="btn btn-emp-action d-inline-flex align-items-center gap-2">
+                                Manage Employees
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 8H15M15 8L8 1M15 8L8 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- System Information Banner -->
+    <div class="card border-0 system-info-banner shadow-sm">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-start gap-3">
+                <div class="info-circle-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-dark mb-1">System Overview</h6>
+                    <p class="text-secondary small mb-0">
+                        EduManage provides centralized management of department and employee records.
+                        Use the navigation menu to access other sections of the application.
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
 
 </div>
-
 {% endblock %}

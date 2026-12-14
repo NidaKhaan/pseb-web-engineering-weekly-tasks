@@ -1,54 +1,131 @@
 {% extends 'academies/base.html' %}
 
-{% block title %}Employees | Education Management System{% endblock %}
+{% block title %}Employees | EduManage{% endblock %}
 
 {% block content %}
 
-<div class="page-header">
-    <h1>Employees</h1>
-    <p>View employee records and their department assignments.</p>
-</div>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Employees</h2>
+        <p class="text-secondary mb-0">
+            Manage employee records and department assignments.
+        </p>
+    </div>
 
-<div class="stats-container">
-    <div class="stat-card">
-        <h3>Total Employees</h3>
-        <p>{{ employees.count }}</p>
+    <div class="d-flex align-items-center gap-2">
+        <span class="badge bg-primary-subtle text-primary fs-6 px-3 py-2">
+            {{ employees.count }} Employees
+        </span>
+        <a href="{% url 'employee_create' %}" class="btn btn-success fw-semibold px-3 py-2">
+            + Add Employee
+        </a>
     </div>
 </div>
 
-<div class="table-container">
-    <table>
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Employee Name</th>
-                <th>Email</th>
-                <th>Designation</th>
-                <th>Department</th>
-                <th>Salary</th>
-                <th>Joining Date</th>
-            </tr>
-        </thead>
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="text-secondary small mb-1">TOTAL EMPLOYEES</p>
+                <h3 class="fw-bold mb-0">{{ employees.count }}</h3>
+            </div>
+            <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                <span class="text-secondary small">
+                    Employee Management
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
 
-        <tbody>
-            {% for employee in employees %}
-            <tr>
-                <td>{{ forloop.counter }}</td>
-                <td>{{ employee.name }}</td>
-                <td>{{ employee.email }}</td>
-                <td>{{ employee.designation }}</td>
-                <td>{{ employee.department.name }}</td>
-                <td>{{ employee.salary }}</td>
-                <td>{{ employee.joined_at|date:"d M Y" }}</td>
-            </tr>
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white border-0 px-4 pt-4 pb-2">
+        <h5 class="fw-bold mb-1">Employee Directory</h5>
+        <p class="text-secondary small mb-0">
+            Complete list of registered employees.
+        </p>
+    </div>
 
-            {% empty %}
-            <tr>
-                <td colspan="7">No employees have been added yet.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 employee-table">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Employee</th>
+                        <th>Email</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Salary</th>
+                        <th>Joining Date</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for employee in employees %}
+                    <tr>
+                        <td class="text-secondary">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td class="fw-semibold">
+                            {{ employee.name }}
+                        </td>
+
+                        <td>
+                            {{ employee.email }}
+                        </td>
+
+                        <td>
+                            {{ employee.designation }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-primary-subtle text-primary px-2 py-2">
+                                {{ employee.department.name }}
+                            </span>
+                        </td>
+
+                        <td class="fw-semibold">
+                            {{ employee.salary }}
+                        </td>
+
+                        <td class="text-secondary">
+                            {{ employee.joined_at|date:"d M Y" }}
+                        </td>
+
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                                <a href="{% url 'employee_edit' employee.pk %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'employee_delete' employee.pk %}"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-5 text-secondary">
+                            <p class="mb-2">No employees have been added yet.</p>
+                            <a href="{% url 'employee_create' %}" class="btn btn-sm btn-success">
+                                + Add Your First Employee
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
 </div>
 
 {% endblock %}
