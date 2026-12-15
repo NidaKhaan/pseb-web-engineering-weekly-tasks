@@ -1,86 +1,79 @@
 # Week 03 — Django and Database Development
 
+**Track:** Web Engineering | **Week:** 03  
+**Status:** Completed
+
 ## Overview
 
-Week 03 focuses on relational databases, database design, SQL fundamentals and Django web application development.
+Week 03 covers relational database concepts, SQL fundamentals, database modelling and Django web application development.
 
-The learning activities cover database modelling, Django applications, models, views, URL routing, templates, ORM, CSS integration and administration.
+The week combines theoretical lecture notes with practical implementation through an Education Management System built using Django and MySQL.
 
-## Lecture Breakdown
+## Lectures
 
 ### Lecture 01 — Relational Databases
 
-Topics:
-- Relational Database Concepts
-- Tables, Rows and Columns
-- Entities and Attributes
-- Database Design
-- Normalization (1NF, 2NF and 3NF)
-- SQL Fundamentals
-- INSERT, SELECT, WHERE, UPDATE and DELETE
-- Aggregate Functions
-- GROUP BY
+- Relational database concepts
+- Tables, rows and columns
+- Entities and attributes
+- Database design and normalization (1NF, 2NF and 3NF)
+- SQL fundamentals: INSERT, SELECT, WHERE, UPDATE and DELETE
+- Aggregate functions and GROUP BY
 - Object Relational Mapping (ORM)
 
-Notes: `lecture-01-relational-databases/notes/`
+[View Lecture Notes](lecture-01-relational-databases/notes/relational-databases-and-sql.md)
 
 ### Lecture 02 — Django Applications and Models
 
-Topics:
-- Database Keys
-- Candidate Key
-- Primary Key
-- Alternate Key
-- Secondary Key
-- Composite Key
-- ER Modelling
-- Entities, Attributes and Relationships
-- Weak and Derived Attributes
-- Django Applications
-- Django Models and Fields
-- Database Mapping
+- Database keys and their types
+- Entity Relationship (ER) modelling
+- Entities, attributes and relationships
+- Django projects and applications
+- Django models and fields
+- Database mapping
 - Function-Based Views
 
-Notes: `lecture-02-django-applications-and-models/notes/`
+[View Lecture Notes](lecture-02-django-applications-and-models/notes/database-keys-er-modeling-and-django-apps.md)
 
 ### Lecture 03 — Django URLs, Views, Templates and Admin
 
-Topics:
 - HTTP and HTTPS
-- GET and POST
-- URL Routing and Registration
-- Django Views
-- Templates and Django Template Language
-- `render()` and Context Dictionary
+- GET and POST requests
+- URL routing and registration
+- Function-Based Views
+- Django Template Language
+- Rendering and context dictionaries
 - Django ORM
-- MVT Architecture
-- Static Files and CSS
-- Ports and Development Server
-- Django Admin
-- Superuser Creation
-- Social Engineering and Phishing
+- MVT architecture
+- Static files and CSS
+- Django administration
+- Superuser creation
+- Social engineering and phishing awareness
 
-Notes: `lecture-03-django-urls-views-templates-admin/notes/`
+[View Lecture Notes](lecture-03-django-urls-views-templates-admin/notes/django-urls-views-templates-and-admin.md)
 
 ## Main Practical Project
 
 ### Education Management System
 
-A Django-based application designed to practise database integration and web development concepts.
+A Django-based web application developed to practise database integration and full-stack web development fundamentals.
 
-Planned functionality:
+**Implemented functionality:**
 - Department management
 - Employee management
-- Django models and relationships
-- Database migrations
-- ORM and Shell operations
-- Forms and input validation
-- URL routing and views
-- Dynamic templates
-- CSS styling
+- Create, view, update and delete records
+- Django models and database migrations
+- MySQL database integration
+- ModelForms and form validation
+- URL routing and function-based views
+- Dynamic templates and template inheritance
+- Dashboard with database-driven statistics
+- Bootstrap-based interface
 - Django administration
 
-Project location: `main-project/education-management-system/`
+**Technologies:** Python, Django, MySQL, HTML, CSS and Bootstrap.
+
+[View Project Documentation](main-project/README.md)
 
 ## Repository Structure
 
@@ -91,38 +84,40 @@ week-03-django/
 ├── lecture-02-django-applications-and-models/
 ├── lecture-03-django-urls-views-templates-admin/
 └── main-project/
+    └── education-management-system/
 ```
 
-Each lecture folder contains notes, activities and resources.
+Each lecture contains its respective notes, activities and learning resources.
 
 ## Learning Progress
 
-- [x] Week 03 folder structure
-- [x] Lecture 01 notes
-- [x] Lecture 02 notes
-- [x] Lecture 03 notes
-- [ ] SQL practice
-- [ ] Django project setup
-- [ ] Django applications
-- [ ] Models and migrations
-- [ ] Shell and ORM practice
-- [ ] Forms and validation
-- [ ] Department and Employee management
-- [ ] URLs and views
-- [ ] Templates and CSS
-- [ ] Django Admin
+- [x] Relational database concepts
+- [x] SQL fundamentals and database design
+- [x] Database keys and ER modelling
+- [x] Django project and application structure
+- [x] Models and database migrations
+- [x] URL routing and views
+- [x] Django ORM
+- [x] Templates and template inheritance
+- [x] Forms and validation
+- [x] MySQL integration
+- [x] Department and Employee management
+- [x] Dashboard and dynamic content
+- [x] CSS and Bootstrap integration
+- [x] Django administration
 
-## Technologies
+## Technologies and Tools
 
 - Python
 - Django
 - MySQL
 - SQL
-- HTML
-- CSS
-- Git and GitHub
+- HTML5 and CSS3
+- Bootstrap
 - Navicat
+- Git and GitHub
+- Visual Studio Code
 
-## Learning Approach
+---
 
-The week combines theoretical notes with practical implementation. Each activity will be documented and committed separately to maintain a clear development history.
+**Next:** Week 04 — Django Forms, Security and Dynamic Web Development
