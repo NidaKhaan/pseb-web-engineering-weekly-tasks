@@ -9,59 +9,52 @@
 
 ## 1. Introduction to Web Engineering
 
-Web engineering involves developing and maintaining websites and web applications.
+Web engineering is the process of designing, developing, testing, deploying, and maintaining websites and web applications.
 
 ### Basic Concepts
 
-- **Website:** A collection of connected web pages available under a domain.
-- **Web Application:** Interactive software delivered through a web browser.
-- **Web-based Software:** Software accessed and used through the web.
-- **Digital Products:** Products or services delivered through digital platforms.
-- **Desktop Software:** Applications installed and executed on a computer.
+| Concept | Description |
+|---|---|
+| Webpage | A single document displayed in a browser. |
+| Website | A collection of related webpages under a domain. |
+| Web Application | Interactive software accessed through a browser. |
+| Desktop Software | Software installed and executed on a computer. |
+| Digital Product | A product or service delivered through digital platforms. |
 
-Web technologies allow users to access websites and applications from different locations around the world.
+### How the Web Works
 
-### Web Page
+1. A user enters a URL or clicks a link.
+2. The browser sends an HTTP/HTTPS request.
+3. A web server processes the request.
+4. The server returns a response.
+5. The browser displays the resulting content.
 
-A web page is a single document displayed through a web browser.
+```mermaid
+flowchart TD
+    A[User] --> B[Web Browser]
+    B -->|HTTP Request| C[Web Server]
+    C --> D[Application Logic]
+    D --> E[(Database)]
+    E --> D
+    D --> C
+    C -->|HTTP Response| B
+    B --> F[Rendered Webpage]
+```
 
-A browser interprets web technologies and renders their content into a visual and interactive interface.
-
-Examples of browsers:
-- Google Chrome
-- Mozilla Firefox
-- Microsoft Edge
-- Safari
+Examples of browsers: Chrome, Firefox, Edge, Safari.
 
 ---
 
-## 2. Website vs Webpage vs Web Application
+## 2. Front-End vs Back-End Development
 
-### Webpage
-
-A single document viewed through a browser.
-
-**Example:** An About Us page.
-
-### Website
-
-A collection of connected webpages available under one domain.
-
-**Example:** A university website containing Home, Admissions, Departments and Contact pages.
-
-### Web Application
-
-Interactive software delivered through the web.
-
-**Examples:**
-- Student Learning Management Systems (LMS)
-- Online banking systems
-
-| Concept | Meaning |
+| Front End | Back End |
 |---|---|
-| Webpage | One individual page |
-| Website | Collection of connected webpages |
-| Web Application | Interactive software accessed through the web |
+| User-facing part of an application | Server-side application logic |
+| Handles interface and interaction | Handles processing and data |
+| Runs primarily in the browser | Runs on a server |
+| HTML, CSS, JavaScript | Python, PHP, Java, Node.js |
+
+A full-stack developer works with both front-end and back-end technologies.
 
 ---
 
@@ -69,47 +62,48 @@ Interactive software delivered through the web.
 
 **HTML = HyperText Markup Language**
 
-HTML defines the structure and content of a webpage.
+HTML defines the structure and meaning of webpage content.
 
-It tells the browser what elements exist and how the content is organized.
-
-### What HTML Provides
-
-- Headings
-- Paragraphs
-- Images
-- Links
+It provides:
+- Headings and paragraphs
+- Images and links
+- Lists and tables
 - Forms
-- Semantic structure
+- Semantic page structure
 
-Think of HTML as the **skeleton of a webpage**.
+Think of HTML as the skeleton of a webpage.
 
-### Basic HTML Example
+### Basic HTML5 Document
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+</head>
+<body>
     <h1>Hello Web!</h1>
-    <p>My page</p>
+    <p>My first webpage.</p>
+</body>
 </html>
 ```
 
-### Understanding the Example
+### Understanding the Structure
 
-- `<!DOCTYPE html>` declares the document as HTML5.
-- `<html>` represents the root HTML element.
-- `<h1>` defines a main heading.
-- `<p>` defines a paragraph.
+| Element | Purpose |
+|---|---|
+| `<!DOCTYPE html>` | Declares an HTML5 document. |
+| `<html>` | Root element of the document. |
+| `<head>` | Contains metadata and page information. |
+| `<meta>` | Provides document metadata. |
+| `<title>` | Sets the browser tab title. |
+| `<body>` | Contains visible webpage content. |
+| `<h1>` | Defines a main heading. |
+| `<p>` | Defines a paragraph. |
 
 **Important:** HTML is a markup language, not a programming language.
-
-### IDEs and Code Editors
-
-An IDE or code editor provides an environment for writing and managing code.
-
-Examples:
-- Visual Studio Code
-- Sublime Text
 
 ---
 
@@ -117,18 +111,17 @@ Examples:
 
 **CSS = Cascading Style Sheets**
 
-CSS controls how HTML elements look on a webpage.
+CSS controls the appearance and layout of HTML elements.
 
-Think of CSS as the **clothing and styling of a webpage**.
+It controls:
+- Colors and backgrounds
+- Fonts and text formatting
+- Margins and padding
+- Layout and positioning
+- Responsive design
+- Transitions and animations
 
-### What CSS Controls
-
-- Colors
-- Fonts
-- Spacing
-- Responsive layouts
-- Animations
-- Visual design
+Think of CSS as the clothing and styling of a webpage.
 
 ### CSS Example
 
@@ -140,35 +133,43 @@ h1 {
 }
 ```
 
-### Understanding CSS Selectors
+### CSS Rule Breakdown
 
-In the example:
+| Part | Meaning |
+|---|---|
+| `h1` | Selector |
+| `color` | Property |
+| `royalblue` | Property value |
+| `font-size` | Property |
+| `32px` | Property value |
 
-- `h1` is the selector.
-- `color`, `font-size`, and `text-align` are properties.
-- `royalblue`, `32px`, and `center` are property values.
+### CSS Syntax
 
-The selector identifies which HTML elements should receive the specified styles.
+```css
+selector {
+    property: value;
+}
+```
 
 ---
 
 ## 5. JavaScript — Interactivity
 
-JavaScript makes webpages interactive and allows them to respond to user actions.
+JavaScript adds behavior and interactivity to webpages.
 
-Think of JavaScript as the **brain and behavior of a webpage**.
-
-### What JavaScript Can Do
-
+It can:
 - Respond to button clicks.
 - Validate forms.
 - Update webpage content.
-- Fetch data.
+- Fetch information from servers.
+- Handle user interactions.
+
+Think of JavaScript as the behavior or brain of a webpage.
 
 ### JavaScript Example
 
 ```html
-<button onclick="greet()">Hi</button>
+<button onclick="greet()">Say Hello</button>
 
 <script>
     function greet() {
@@ -177,74 +178,104 @@ Think of JavaScript as the **brain and behavior of a webpage**.
 </script>
 ```
 
-### Understanding the Example
+### How It Works
 
-1. A button is created using HTML.
-2. The `onclick` event calls the `greet()` function.
-3. JavaScript executes the function.
+1. HTML creates the button.
+2. The `onclick` event detects a click.
+3. JavaScript calls the `greet()` function.
 4. An alert displays the message.
+
+### How HTML, CSS and JavaScript Work Together
+
+```mermaid
+flowchart TD
+    A[HTML: Structure] --> D[Complete Webpage]
+    B[CSS: Presentation] --> D
+    C[JavaScript: Behavior] --> D
+```
+
+| Technology | Responsibility | Analogy |
+|---|---|---|
+| HTML | Structure | Skeleton |
+| CSS | Appearance | Clothing |
+| JavaScript | Behavior | Brain |
 
 ---
 
 ## 6. Back-End Technologies
 
-The back end handles server-side logic, databases and application processing.
-
-### Popular Back-End Technologies
+The back end handles server-side processing, business logic, authentication, and database operations.
 
 | Technology | Description |
 |---|---|
-| Node.js | JavaScript runtime used for server-side development |
-| Express.js | Web framework for Node.js |
-| Laravel | PHP web framework |
-| PHP | Server-side scripting language |
-| ASP.NET Core | Framework for building web applications |
-| Django | Python web framework |
-| FastAPI | Python framework for building APIs |
+| Node.js | JavaScript runtime for server-side development. |
+| Express.js | Web framework for Node.js. |
+| Laravel | PHP web framework. |
+| PHP | Server-side scripting language. |
+| ASP.NET Core | Framework for building web applications. |
+| Django | Python web framework. |
+| FastAPI | Python framework commonly used to build APIs. |
 
 ---
 
 ## 7. Databases
 
-Databases store and organize application data.
+A database stores, organizes, and manages application data.
 
-### Relational Databases
+### Relational Databases (SQL)
 
-Relational databases organize structured data into tables with relationships.
+Relational databases organize structured information into tables with relationships.
 
 Examples:
-- PostgreSQL
 - MySQL
+- PostgreSQL
 
 ### NoSQL Databases
 
-NoSQL databases support data models beyond the traditional relational table structure.
+NoSQL databases support data models beyond traditional relational tables, including document and key-value structures.
 
 Example:
 - MongoDB
+
+| SQL | NoSQL |
+|---|---|
+| Relational data model | Multiple data models |
+| Tables, rows and columns | Documents, key-value pairs, etc. |
+| Often uses predefined schemas | Often supports flexible schemas |
+| MySQL, PostgreSQL | MongoDB |
 
 ---
 
 ## 8. Essential Development Tools
 
-### Git — Version Control System
+### IDE and Code Editor
 
-Git tracks changes made to source code over time.
+An IDE (Integrated Development Environment) combines code editing with additional development tools such as debugging and build support.
 
-**Main purposes:**
+A code editor primarily focuses on writing and editing code, often with extensions for additional capabilities.
+
+Examples:
+- Visual Studio Code
+- Sublime Text
+
+### Git — Version Control
+
+Git tracks changes in source code over time.
+
+Main purposes:
 - Tracks code changes.
-- Helps developers collaborate.
 - Maintains project history.
-- Allows developers to manage different versions.
+- Supports collaboration.
+- Helps manage different versions.
 
-### Docker — Containerization Tool
+### Docker — Containerization
 
-Docker packages an application and its dependencies into containers.
+Docker packages applications and their dependencies into containers.
 
-**Main purposes:**
-- Packages applications with their dependencies.
-- Helps applications run consistently across environments.
-- Supports environment and dependency management.
+Main purposes:
+- Consistent application environments.
+- Easier dependency management.
+- Portable development and deployment.
 
 ---
 
@@ -252,77 +283,84 @@ Docker packages an application and its dependencies into containers.
 
 A simplified web development workflow:
 
-1. Write code using an editor such as VS Code.
-2. The browser renders the webpage.
-3. The server processes requests when required.
-4. The user interacts with the application.
+```mermaid
+flowchart TD
+    A[Plan Application] --> B[Write HTML]
+    B --> C[Style with CSS]
+    C --> D[Add JavaScript]
+    D --> E[Connect Back End]
+    E --> F[Connect Database]
+    F --> G[Test Application]
+    G --> H[Deploy Application]
+```
 
-This workflow connects the front end, back end and user experience.
+This workflow connects the interface, server-side processing, data storage, and user experience.
 
 ---
 
-## 10. Industry Trends
+## 10. Industry Trends and Learning Resources
 
-The lecture referenced the **Stack Overflow Developer Survey 2026**.
+The lecture referenced the Stack Overflow Developer Survey 2026.
 
-Topics highlighted in the notes:
-
-- JavaScript remains widely used.
+Topics highlighted in the lecture notes:
+- JavaScript is widely used.
 - Node.js and React are prominent web technologies.
 
-**Source mentioned in lecture notes:** Stack Overflow Developer Survey 2026.
+For independent verification and further research:
 
----
-
-## 11. Your First Webpage — Classroom Activity
-
-### Topics Covered
-
-- Document structure
-- Common HTML tags
-- Links
-- Images
-- Forms
-
-### Practice Resources
-
+- [Stack Overflow Developer Survey](https://survey.stackoverflow.co/)
 - [W3Schools](https://www.w3schools.com/)
 - [freeCodeCamp](https://www.freecodecamp.org/)
 
-### Activity
+---
 
-Practice HTML and CSS in detail and build small projects to gain hands-on experience.
+## 11. Classroom Activity — First Webpage
+
+### Topics Practiced
+- HTML document structure
+- Common HTML tags
+- Hyperlinks
+- Images
+- Forms
+- Basic CSS styling
+
+### Learning Objective
+
+Build a simple webpage using HTML and CSS, then experiment with different elements and styles.
 
 ---
 
 ## 12. Quick Revision
 
-| Technology / Concept | Purpose |
+| Concept | Purpose |
 |---|---|
-| HTML | Structure — skeleton |
-| CSS | Styling and layout — clothing |
-| JavaScript | Interactivity and behavior — brain |
-| Browser | Runs and displays webpages |
-| HTTPS | Secure communication protocol |
-| Website | Collection of webpages |
-| Webpage | Single document |
-| IDE | Tool for writing and managing code |
+| HTML | Defines webpage structure |
+| CSS | Controls presentation and layout |
+| JavaScript | Adds interactivity |
+| Browser | Requests and renders web content |
+| HTTP | Protocol for web communication |
+| HTTPS | HTTP secured using encryption |
+| Website | Collection of related webpages |
+| Webpage | Individual web document |
+| IDE | Integrated development environment |
 | Git | Version control |
 | Docker | Containerization |
-| Database | Stores and organizes data |
+| Database | Stores and manages information |
+| Front End | User-facing application layer |
+| Back End | Server-side application layer |
 
 ---
 
 ## Key Takeaways
 
-- HTML defines webpage structure.
+- Web engineering covers the complete lifecycle of web applications.
+- HTML provides structure and semantic meaning.
 - CSS controls presentation and layout.
-- JavaScript adds interactivity.
-- Browsers render webpages for users.
-- Back-end technologies handle server-side processing.
-- Databases store application information.
-- Git tracks changes in software projects.
-- Docker helps package applications and dependencies.
+- JavaScript adds interactive behavior.
+- Front-end and back-end technologies work together.
+- Databases store and manage application information.
+- Git tracks development history.
+- Docker helps package applications consistently.
 
 ---
 
