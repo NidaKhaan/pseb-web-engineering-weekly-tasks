@@ -196,16 +196,21 @@ Real screenshots of the application will be displayed here.
 
 **01 — Dashboard**
 
-![Education Management System Dashboard](assets/screenshots/Dashboard EduManage.jpg)
+![Education Management System Dashboard](assets/screenshots/education-management-dashboard.png)
 
 **02 — Department Management**
 
-![Department Management](assets/screenshots/Departments EduManage.png)
+![Department Management](assets/screenshots/department-management.png)
 
 **03 — Employee Management**
 
-![Employee Management](assets/screenshots/Employees EduManage.png)
+![Employee Management](assets/screenshots/employee-management.png)
 
+**04 — Additional Application Screens**
+
+Add further screenshots here as the project evolves.
+
+---
 
 ## Repository Structure
 
