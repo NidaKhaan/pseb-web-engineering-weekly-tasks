@@ -208,7 +208,7 @@ Real screenshots of the application will be displayed here.
 
 **04 — Additional Application Screens**
 
-Add further screenshots here as the project evolves.
+Will Add further screenshots here as the project evolves.
 
 ---
 
