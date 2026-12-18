@@ -1,219 +1,211 @@
-# PSEB Web Engineering — Weekly Tasks
+# PSEB Web Engineering — Learning Portfolio
 
-![Web Engineering](https://img.shields.io/badge/Track-Web%20Engineering-2563EB?style=flat-square)
-![Learning](https://img.shields.io/badge/Status-In%20Progress-F59E0B?style=flat-square)
-![Python](https://img.shields.io/badge/Language-Python-3776AB?style=flat-square)
-![Django](https://img.shields.io/badge/Framework-Django-092E20?style=flat-square)
-![Database](https://img.shields.io/badge/Database-MySQL-4479A1?style=flat-square)
+<div align="center">
 
-A structured record of my learning journey through the **PSEB Web Engineering Bootcamp**.
+![Web Engineering](https://img.shields.io/badge/Track-Web%20Engineering-2563EB?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-In%20Progress-F59E0B?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
-This repository contains my lecture notes, classroom activities, independent practice, instructor-provided resources, weekly assignments, and practical projects. It is designed to grow throughout the bootcamp and serve as a long-term technical reference.
 
----
+A practical record of my journey through the **PSEB Web Engineering Bootcamp**, covering frontend development, Python programming, databases, Django and full-stack application development.
 
-## Table of Contents
+[Weekly Progress](#-weekly-progress) · [Projects](#-featured-project) · [Screenshots](#-project-showcase) · [Repository Structure](#-repository-structure)
 
-- [About](#about)
-- [Learning Objectives](#learning-objectives)
-- [Technologies and Tools](#technologies-and-tools)
-- [Weekly Progress](#weekly-progress)
-- [Repository Structure](#repository-structure)
-- [How to Use This Repository](#how-to-use-this-repository)
-- [Learning Approach](#learning-approach)
+</div>
 
 ---
 
-## About
+## About This Repository
 
-This repository documents my progress in web engineering, from foundational web technologies to programming, database management, and backend development.
+This repository documents my progress throughout the PSEB Web Engineering Bootcamp.
 
-Each week is organized by lecture, keeping notes, classroom activities, resources, practice, and assignments separate.
+It brings together:
 
-The goal is not simply to collect code, but to understand concepts, apply them through practice, and maintain a consistent development workflow.
+- Structured lecture notes and technical explanations
+- Classroom activities and coding exercises
+- Python programming and OOP implementations
+- Database design, SQL and ER diagrams
+- Django development and practical projects
+- Weekly assignments and learning resources
 
-## Learning Objectives
+The focus is on understanding concepts, applying them through implementation, and maintaining organized, documented code.
 
-- Understand the fundamentals of web development.
-- Build a strong foundation in HTML, CSS, Python.
-- Practice programming through classroom activities and independent exercises.
-- Understand relational database design, SQL, and data relationships.
-- Learn backend development using Django.
-- Practice version control and GitHub workflows.
-- Develop clean, readable, and organized code.
-- Complete practical assignments and projects with proper documentation.
+## Learning Roadmap
+
+```mermaid
+flowchart LR
+    A["Week 01<br/>HTML & CSS"] --> B["Week 02<br/>Python & OOP"]
+    B --> C["Week 03<br/>Databases & Django"]
+    C --> D["Week 04<br/>Forms & Security"]
+    D --> E["Further Development<br/>Projects & Practice"]
+```
 
 ## Technologies and Tools
 
-| Technology / Tool | Purpose |
+| Category | Technologies |
 |---|---|
-| HTML | Webpage structure |
-| CSS | Styling and layout |
-| JavaScript | Web interactivity |
-| Python | Programming and backend fundamentals |
-| Django | Python web framework |
-| SQL | Database queries and management |
-| MySQL | Relational database management |
-| Django ORM | Database interaction through Python models |
-| Git | Version control |
-| GitHub | Repository hosting |
-| VS Code | Code editing |
-| GitHub Desktop | Git workflow management |
-| Navicat | Database management and ER diagrams |
+| Frontend | HTML5, CSS3, JavaScript, Bootstrap |
+| Programming | Python |
+| Backend | Django |
+| Database | MySQL, SQL |
+| Database Design | Navicat, ER Diagrams |
+| Development | VS Code |
+| Version Control | Git, GitHub, GitHub Desktop |
+
+---
 
 ## Weekly Progress
 
-### Week 01 — HTML & CSS
+<details open>
+<summary><strong>Week 01 — HTML & CSS | Web Fundamentals</strong></summary>
 
-**Lecture 01: Web Fundamentals**
+**Focus:** Understanding how websites and web applications work.
 
-Topics covered:
-
+Topics:
 - Introduction to web engineering
-- Websites, webpages, and web applications
+- Websites, webpages and web applications
 - HTML structure and semantics
-- CSS presentation and layout
+- CSS styling and layout
 - JavaScript and interactivity
-- Development tools
-- Introduction to back-end technologies
-- Databases and development workflow
+- Frontend and backend fundamentals
+- Development tools and workflow
 
-Progress:
+**Documentation:** [Explore Week 01 →](week-01-html-css/README.md)
 
-- [x] Lecture notes prepared
-- [x] Classroom activities completed
-- [x] Week structure organized
-- [ ] Independent practice organized
+</details>
 
-[Explore Week 01](./week-01-html-css/README.md)
+<details open>
+<summary><strong>Week 02 — Python Programming, OOP & Database Fundamentals</strong></summary>
 
-### Week 02 — Python & Database Fundamentals
+**Focus:** Building programming foundations and understanding object-oriented concepts.
 
-**Lecture 02: Understanding Python**
-
-Topics covered:
-
-- Variables and data types
-- Operators and expressions
-- Conditional statements and loops
-- Functions
-- Lists, tuples, sets, and dictionaries
-- Object-Oriented Programming
-- Constructors and the `self` keyword
-- Encapsulation, inheritance, polymorphism, and abstraction
-- Exception handling
+Topics:
+- Variables, data types and operators
+- Conditional statements, loops and functions
+- Lists, tuples, sets and dictionaries
+- Classes, objects and constructors
+- Encapsulation, inheritance and polymorphism
+- Abstraction and exception handling
 - Virtual environments
+- Introduction to Django and DBMS
+- SQL and Entity Relationship diagrams
 
-**Lecture 03: Database Fundamentals & Practical Work**
+**Practical activities:**
 
-Topics covered:
+| Activity | Concepts |
+|---|---|
+| Bank Account System | Classes, constructors and methods |
+| Vehicle Inheritance | Inheritance and polymorphism |
+| Shopping Database Design | SQL schema and ER modelling |
+| Service Order System | Python programming fundamentals |
 
-- Introduction to DBMS and relational databases
-- Tables, rows, columns, and relationships
-- Database design and normalization
-- SQL commands: INSERT, SELECT, UPDATE, and DELETE
-- Aggregate functions and GROUP BY
-- Primary keys and foreign keys
-- Database relationships and ER diagrams
-- Practical database creation using MySQL and Navicat
+**Documentation:** [Explore Week 02 →](week-02-python/README.md)
 
-Practical work:
+</details>
 
-- Bank Account System using Python OOP
-- Vehicle Inheritance demonstrating inheritance and polymorphism
-- Shopping Management System database design
-- SQL schema creation and execution
-- Five relational tables with foreign key relationships
-- ER diagram creation using Navicat
+<details open>
+<summary><strong>Week 03 — Relational Databases & Django Development</strong></summary>
 
-Progress:
+**Focus:** Building database-driven web applications using Django and MySQL.
 
-- [x] Python lecture notes organized
-- [x] Python OOP concepts documented
-- [x] Classroom activities completed
-- [x] Bank Account System implemented
-- [x] Vehicle Inheritance activity implemented
-- [x] Shopping Management database created
-- [x] SQL schema executed and tested
-- [x] ER diagram created
-- [x] Database documentation organized
-
-[Explore Week 02](./week-02-python/README.md)
-
-### Week 03 — Django & Backend Development
-
-**Lecture 01: Relational Databases and SQL**
-
-Topics covered:
-
+Topics:
 - Relational database concepts
-- Database design and normalization (1NF, 2NF, 3NF)
-- SQL operations and aggregate functions
-- GROUP BY
-- Object Relational Mapping (ORM)
-- Django ORM fundamentals
+- Database normalization (1NF, 2NF and 3NF)
+- SQL queries and aggregate functions
+- Primary, candidate and composite keys
+- ER modelling and database relationships
+- Django projects, applications and models
+- URL routing and function-based views
+- Templates and Django Template Language
+- Django ORM and MVT architecture
+- Static files and Django administration
 
-**Lecture 02: Database Keys, ER Modeling & Django Applications**
+**Main Project: Education Management System**
 
-Topics covered:
+A functional Django application featuring:
+- Department management
+- Employee management
+- Create, read, update and delete operations
+- MySQL integration
+- ModelForms and validation
+- Dynamic dashboard statistics
+- Bootstrap interface
+- Django administration
 
-- Candidate, primary, alternate, secondary, and composite keys
-- Entity Relationship (ER) modeling
-- Weak and derived attributes
-- Django project and application structure
-- Models and field types
-- Foreign key relationships
-- Academies, Examination, and Programs applications
+**Documentation:** [Explore Week 03 →](week-03-django/README.md)
 
-**Lecture 03: Django URLs, Views, Templates & Admin**
+**Project:** [View Education Management System →](week-03-django/main-project/README.md)
 
-Topics covered:
+</details>
 
-- HTTP and HTTPS
-- Request-response cycle
-- GET and POST methods
-- URL routing and `urls.py`
-- Django views and `render()`
-- Templates and Django Template Language (DTL)
-- Context dictionaries
-- Django ORM
-- Model-View-Template (MVT) architecture
-- Django admin panel
-- Static files and CSS
-- Superuser creation and model registration
-- Basic web security concepts
+<details open>
+<summary><strong>Week 04 — Django Forms, Security & Dynamic Web Development</strong></summary>
 
-**Main Practical Project: Education Management System**
+**Focus:** Understanding secure form handling and dynamic web application development.
 
-Planned implementation:
+Topics:
+- HTML forms and form attributes
+- GET and POST requests
+- CSRF protection
+- Django middleware
+- Phishing, XSS and SQL injection
+- Encryption and decryption
+- Django Models and ModelForms
+- Form validation
+- Bootstrap components
+- Dynamic content and templates
+- Template inheritance
+- Database-driven dashboards
 
-- Django project setup and application configuration
-- Database models and relationships
-- Department and Employee management
-- Database operations and CRUD functionality
-- URL routing and views
-- Dynamic HTML templates
-- Django admin integration
-- Styling and interface development
+The existing Education Management System serves as the practical reference for these concepts.
 
-Progress:
+**Documentation:** [Explore Week 04 →](week-04-django-forms-and-security/README.md)
 
-- [x] Lecture 01 notes organized
-- [x] Lecture 02 notes organized
-- [x] Lecture 03 notes organized
-- [x] Weekly documentation completed
-- [x] Main project folder initialized
-- [ ] Django environment setup
-- [ ] Database configuration
-- [ ] Models and relationships implementation
-- [ ] Views, URLs, and templates
-- [ ] CRUD functionality
-- [ ] Admin panel configuration
-- [ ] Project testing and documentation
-
-[Explore Week 03](./week-03-django/README.md)
+</details>
 
 ---
+
+## Featured Project
+
+### Education Management System
+
+<sub>Django · Python · MySQL · Bootstrap</sub>
+
+A database-driven web application developed to practise backend development, database integration and frontend presentation.
+
+**Core modules**
+
+| Module | Functionality |
+|---|---|
+| Dashboard | Dynamic department and employee statistics |
+| Departments | Create, view, update and delete departments |
+| Employees | Create, view, update and delete employees |
+| Database | MySQL integration through Django ORM |
+| Forms | ModelForms and input validation |
+| Interface | Bootstrap components and reusable templates |
+
+[Read Project Documentation →](week-03-django/main-project/README.md)
+
+---
+
+## Project Showcase
+
+Real screenshots of the application will be displayed here.
+
+**01 — Dashboard**
+
+![Education Management System Dashboard](assets/screenshots/Dashboard EduManage.jpg)
+
+**02 — Department Management**
+
+![Department Management](assets/screenshots/Departments EduManage.png)
+
+**03 — Employee Management**
+
+![Employee Management](assets/screenshots/Employees EduManage.png)
+
 
 ## Repository Structure
 
@@ -223,78 +215,78 @@ pseb-web-engineering-weekly-tasks/
 ├── README.md
 ├── .gitignore
 │
+├── assets/
+│   └── screenshots/
+│
 ├── week-01-html-css/
 │   ├── README.md
 │   ├── lecture-01-web-fundamentals/
-│   │   ├── notes/
-│   │   ├── activities/
-│   │   └── resources/
 │   ├── practice/
 │   └── assignments/
 │
 ├── week-02-python/
 │   ├── README.md
 │   ├── lecture-02-understanding-python/
-│   │   ├── notes/
-│   │   ├── activities/
-│   │   └── resources/
 │   ├── lecture-03-python-oop-and-django/
-│   │   ├── notes/
-│   │   ├── activities/
 │   ├── practice/
 │   └── assignments/
 │
-└── week-03-django/
+├── week-03-django/
+│   ├── README.md
+│   ├── lecture-01-relational-databases/
+│   ├── lecture-02-django-applications-and-models/
+│   ├── lecture-03-django-urls-views-templates-admin/
+│   └── main-project/
+│       └── education-management-system/
+│
+└── week-04-django-forms-and-security/
     ├── README.md
-    ├── lecture-01-relational-databases/
+    ├── lecture-04-forms-security-and-dynamic-content/
     │   ├── notes/
     │   ├── activities/
     │   └── resources/
-    ├── lecture-02-django-applications-and-models/
-    │   ├── notes/
-    │   ├── activities/
-    │   └── resources/
-    ├── lecture-03-django-urls-views-templates-admin/
-    │   ├── notes/
-    │   ├── activities/
-    │   └── resources/
-    └── main-project/
-        └── education-management-system/
+    └── assignments/
 ```
 
-*Each weekly section contains its own README and supporting learning materials.*
+## How to Navigate
 
-## How to Use This Repository
-
-Each section has a specific purpose:
-
-| Folder | Contains |
+| Directory | Purpose |
 |---|---|
-| `notes/` | Organized lecture notes and explanations |
-| `activities/` | Work completed during classroom lectures |
-| `resources/` | Original instructor-provided files |
-| `practice/` | Independent exercises and experiments |
-| `assignments/` | Formal bootcamp assignments |
-| `main-project/` | Integrated practical projects |
+| `notes/` | Lecture notes and explanations |
+| `activities/` | Classroom practical work |
+| `resources/` | Supporting learning resources |
+| `practice/` | Independent exercises |
+| `assignments/` | Formal assignments |
+| `main-project/` | Integrated application development |
+| `assets/` | Repository images and screenshots |
 
-Instructor-provided resources are preserved separately from my own work.
+## Learning Workflow
 
-## Learning Approach
+```mermaid
+flowchart TD
+    A["Understand Concepts"] --> B["Document Notes"]
+    B --> C["Complete Activities"]
+    C --> D["Implement Practical Work"]
+    D --> E["Test and Debug"]
+    E --> F["Document Results"]
+    F --> G["Commit and Push to GitHub"]
+```
 
-I follow a practical learning cycle:
+## Repository Goals
 
-1. Understand the lecture concepts.
-2. Document the concepts in structured notes.
-3. Complete classroom activities.
-4. Practice independently.
-5. Complete and test assignments.
-6. Organize project files and documentation.
-7. Commit and push work regularly.
-
-This repository will continue to evolve as I progress through the PSEB Web Engineering Bootcamp.
+- Build strong web engineering fundamentals.
+- Improve Python programming and problem-solving skills.
+- Understand relational databases and SQL.
+- Develop functional applications using Django.
+- Write maintainable and readable code.
+- Maintain professional documentation and version control practices.
 
 ---
+
+<div align="center">
 
 **Maintained by:** Nida Sheraz  
 **Program:** PSEB Web Engineering Bootcamp  
 **Track:** Web Engineering
+
+</div>
