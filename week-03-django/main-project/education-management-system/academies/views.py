@@ -1,9 +1,14 @@
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required, permission_required
+
 from .forms import DepartmentForm, EmployeeForm
 from .models import Department, Employee
 
 
+# Dashboard - accessible to all authenticated users
+@login_required
 def dashboard(request):
     department_count = Department.objects.count()
     employee_count = Employee.objects.count()
@@ -16,7 +21,12 @@ def dashboard(request):
     return render(request, 'academies/dashboard.html', context)
 
 
-# List Departments
+# ==============================
+# DEPARTMENT MANAGEMENT
+# ==============================
+
+@login_required
+@permission_required('academies.view_department', raise_exception=True)
 def department_list(request):
     departments = Department.objects.all().order_by('name')
 
@@ -27,7 +37,8 @@ def department_list(request):
     )
 
 
-# Create Department
+@login_required
+@permission_required('academies.add_department', raise_exception=True)
 def department_create(request):
     form = DepartmentForm(request.POST or None)
 
@@ -42,7 +53,8 @@ def department_create(request):
     })
 
 
-# Edit Department
+@login_required
+@permission_required('academies.change_department', raise_exception=True)
 def department_edit(request, pk):
     department = get_object_or_404(Department, pk=pk)
 
@@ -59,7 +71,8 @@ def department_edit(request, pk):
     })
 
 
-# Delete Department
+@login_required
+@permission_required('academies.delete_department', raise_exception=True)
 def department_delete(request, pk):
     department = get_object_or_404(Department, pk=pk)
 
@@ -74,7 +87,12 @@ def department_delete(request, pk):
     })
 
 
-# List Employees
+# ==============================
+# EMPLOYEE MANAGEMENT
+# ==============================
+
+@login_required
+@permission_required('academies.view_employee', raise_exception=True)
 def employee_list(request):
     employees = Employee.objects.select_related(
         'department'
@@ -87,7 +105,8 @@ def employee_list(request):
     )
 
 
-# Create Employee
+@login_required
+@permission_required('academies.add_employee', raise_exception=True)
 def employee_create(request):
     form = EmployeeForm(request.POST or None)
 
@@ -102,7 +121,8 @@ def employee_create(request):
     })
 
 
-# Edit Employee
+@login_required
+@permission_required('academies.change_employee', raise_exception=True)
 def employee_edit(request, pk):
     employee = get_object_or_404(Employee, pk=pk)
 
@@ -119,7 +139,8 @@ def employee_edit(request, pk):
     })
 
 
-# Delete Employee
+@login_required
+@permission_required('academies.delete_employee', raise_exception=True)
 def employee_delete(request, pk):
     employee = get_object_or_404(Employee, pk=pk)
 

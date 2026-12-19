@@ -1,0 +1,551 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | EduManage</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png"
+          href="{% static 'academies/images/favicon.png' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            color: #0f172a;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 610px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.09);
+            border: 1px solid #e8edf4;
+        }
+
+        /* LEFT BRANDING PANEL */
+
+        .brand-panel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px;
+            background: #0f172a;
+            color: white;
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.08);
+            right: -170px;
+            top: 100px;
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.10);
+            right: -100px;
+            bottom: -120px;
+        }
+
+        .brand-content,
+        .brand-footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .brand-logo img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+            background: white;
+            border-radius: 12px;
+            padding: 5px;
+        }
+
+        .brand-heading {
+            margin-top: 100px;
+            max-width: 420px;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            padding: 7px 12px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            background: rgba(59, 130, 246, 0.18);
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand-heading h1 {
+            font-size: 37px;
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: -1.4px;
+            margin-bottom: 18px;
+        }
+
+        .brand-heading p {
+            color: #aab7ca;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 370px;
+        }
+
+        /* Decorative illustration */
+
+        .visual-card {
+            margin-top: 38px;
+            padding: 22px;
+            max-width: 370px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 15px;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(8px);
+        }
+
+        .visual-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .visual-title {
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .visual-status {
+            color: #86efac;
+            font-size: 10px;
+            background: rgba(34,197,94,0.12);
+            padding: 5px 9px;
+            border-radius: 20px;
+        }
+
+        .visual-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .visual-stat {
+            padding: 13px 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .visual-stat strong {
+            display: block;
+            color: #ffffff;
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+        .visual-stat span {
+            color: #aab7ca;
+            font-size: 10px;
+        }
+
+        .brand-footer {
+            color: #8391a7;
+            font-size: 11px;
+        }
+
+        /* RIGHT LOGIN PANEL */
+
+        .form-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 65px 60px;
+            background: #ffffff;
+        }
+
+        .form-heading {
+            margin-bottom: 35px;
+        }
+
+        .form-heading .eyebrow {
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .form-heading h2 {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-label {
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-control {
+            height: 49px;
+            padding: 12px 15px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            font-size: 13px;
+            background: #fbfcfe;
+            transition: 0.2s ease;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.10);
+        }
+
+        .input-group-custom {
+            margin-bottom: 22px;
+        }
+
+        .btn-login {
+            width: 100%;
+            height: 49px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 8px;
+            transition: 0.2s ease;
+        }
+
+        .btn-login:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(37,99,235,0.2);
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 28px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .security-dot {
+            width: 7px;
+            height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .form-error {
+            padding: 12px 14px;
+            margin-bottom: 22px;
+            border: 1px solid #fecaca;
+            border-radius: 9px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .login-container {
+                max-width: 540px;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                min-height: 300px;
+                padding: 32px;
+            }
+
+            .brand-heading {
+                margin-top: 45px;
+            }
+
+            .brand-heading h1 {
+                font-size: 29px;
+            }
+
+            .visual-card {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 45px 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-wrapper {
+                padding: 15px;
+            }
+
+            .brand-panel {
+                padding: 27px;
+                min-height: 260px;
+            }
+
+            .brand-heading {
+                margin-top: 35px;
+            }
+
+            .brand-heading h1 {
+                font-size: 26px;
+            }
+
+            .form-panel {
+                padding: 38px 25px;
+            }
+
+            .form-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <div class="login-container">
+
+        <!-- LEFT BRANDING SECTION -->
+        <section class="brand-panel">
+
+            <div class="brand-content">
+
+                <div class="brand-logo">
+                    <img src="{% static 'academies/images/favicon.png' %}"
+                         alt="EduManage Logo">
+                    <span>EduManage</span>
+                </div>
+
+                <div class="brand-heading">
+
+                    <span class="brand-tag">
+                        Education Management Platform
+                    </span>
+
+                    <h1>
+                        Manage smarter.<br>
+                        Grow together.
+                    </h1>
+
+                    <p>
+                        Your centralized workspace for managing
+                        departments, employees, and institutional
+                        information — all in one place.
+                    </p>
+
+                </div>
+
+                <div class="visual-card">
+
+                    <div class="visual-top">
+                        <span class="visual-title">
+                            Your Management Workspace
+                        </span>
+
+                        <span class="visual-status">
+                            ● System Active
+                        </span>
+                    </div>
+
+                    <div class="visual-stats">
+
+                        <div class="visual-stat">
+                            <strong>01</strong>
+                            <span>Departments</span>
+                        </div>
+
+                        <div class="visual-stat">
+                            <strong>02</strong>
+                            <span>Employees</span>
+                        </div>
+
+                        <div class="visual-stat">
+                            <strong>03</strong>
+                            <span>Management</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                © 2026 EduManage. All rights reserved.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+        <section class="form-panel">
+
+            <div class="form-heading">
+
+                <div class="eyebrow">
+                    Welcome to EduManage
+                </div>
+
+                <h2>Sign in to your account</h2>
+
+                <p>
+                    Enter your credentials to access your
+                    management dashboard.
+                </p>
+
+            </div>
+
+
+            {% if form.errors %}
+                <div class="form-error">
+                    <strong>Sign-in failed.</strong>
+                    Please check your username and password and try again.
+                </div>
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="input-group-custom">
+
+                    <label for="id_username" class="form-label">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        id="id_username"
+                        class="form-control"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
+
+                </div>
+
+
+                <div class="input-group-custom">
+
+                    <label for="id_password" class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="id_password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <button type="submit" class="btn-login">
+                    Sign In to Dashboard →
+                </button>
+
+            </form>
+
+
+            <div class="security-note">
+                <span class="security-dot"></span>
+                Secure authentication powered by Django
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+</body>
+</html>
