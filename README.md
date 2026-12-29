@@ -8,10 +8,9 @@
 ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
+A practical record of my journey through the **PSEB Web Engineering Bootcamp**, covering frontend development, Python programming, databases, Django, application security and full-stack application development.
 
-A practical record of my journey through the **PSEB Web Engineering Bootcamp**, covering frontend development, Python programming, databases, Django and full-stack application development.
-
-[Weekly Progress](#-weekly-progress) · [Projects](#-featured-project) · [Screenshots](#-project-showcase) · [Repository Structure](#-repository-structure)
+[Weekly Progress](#-weekly-progress) · [Featured Project](#-featured-project) · [Screenshots](#-project-showcase) · [Repository Structure](#-repository-structure)
 
 </div>
 
@@ -28,6 +27,7 @@ It brings together:
 - Python programming and OOP implementations
 - Database design, SQL and ER diagrams
 - Django development and practical projects
+- Authentication, authorization and web security concepts
 - Weekly assignments and learning resources
 
 The focus is on understanding concepts, applying them through implementation, and maintaining organized, documented code.
@@ -39,7 +39,8 @@ flowchart LR
     A["Week 01<br/>HTML & CSS"] --> B["Week 02<br/>Python & OOP"]
     B --> C["Week 03<br/>Databases & Django"]
     C --> D["Week 04<br/>Forms & Security"]
-    D --> E["Further Development<br/>Projects & Practice"]
+    D --> E["Week 05<br/>Authentication & Static Files"]
+    E --> F["Further Development<br/>Projects & Practice"]
 ```
 
 ## Technologies and Tools
@@ -124,7 +125,7 @@ Topics:
 
 **Main Project: Education Management System**
 
-A functional Django application featuring:
+A Django application featuring:
 - Department management
 - Employee management
 - Create, read, update and delete operations
@@ -150,12 +151,14 @@ Topics:
 - GET and POST requests
 - CSRF protection
 - Django middleware
+- Dynamic URL routing
 - Phishing, XSS and SQL injection
-- Encryption and decryption
+- Encryption, decryption and hashing
 - Django Models and ModelForms
 - Form validation
-- Bootstrap components
+- Bootstrap components and CDN
 - Dynamic content and templates
+- DoS, DDoS and rate limiting
 - Template inheritance
 - Database-driven dashboards
 
@@ -165,15 +168,46 @@ The existing Education Management System serves as the practical reference for t
 
 </details>
 
+<details open>
+<summary><strong>Week 05 — Authentication, Authorization & Static Files</strong></summary>
+
+**Focus:** Applying authentication and role-based authorization, and understanding Django static and media file handling.
+
+Topics:
+- Python decorators, `*args`, `**kwargs` and `functools.wraps`
+- Abstract methods and static methods
+- Authentication vs. authorization
+- Django login and logout
+- Authentication routes and settings
+- Protecting views with `login_required`
+- Django Groups and model permissions
+- Department Manager and Employee Manager roles
+- Static files and media files
+- CSS, JavaScript and image assets
+- `ImageField`, `request.FILES` and file uploads
+- SQL injection, XSS and CSRF
+- SOLID principles, Blob Storage and Python libraries
+- Django `ManyToManyField`
+
+**Practical implementation:** Week 05 authentication and authorization work extends the existing Education Management System from Week 03. It uses Django Groups and model permissions to provide separate Department Manager and Employee Manager access, with protected views and permission-aware navigation.
+
+The notes also cover department-logo upload functionality as a learning task; it should only be considered implemented once it has been added and tested in the project.
+
+**Documentation:** [Explore Week 05 →](week-05-authentication-and-static-files/README.md)
+
+**Practical Project:** [Education Management System →](week-03-django/main-project/README.md)
+
+</details>
+
 ---
 
 ## Featured Project
 
 ### Education Management System
 
-<sub>Django · Python · MySQL · Bootstrap</sub>
+<sub>Django · Python · MySQL · Bootstrap · Django Authentication</sub>
 
-A database-driven web application developed to practise backend development, database integration and frontend presentation.
+A database-driven web application developed to practise backend development, database integration, access control and frontend presentation.
 
 **Core modules**
 
@@ -184,7 +218,10 @@ A database-driven web application developed to practise backend development, dat
 | Employees | Create, view, update and delete employees |
 | Database | MySQL integration through Django ORM |
 | Forms | ModelForms and input validation |
-| Interface | Bootstrap components and reusable templates |
+| Authentication | Login and protected application views |
+| Authorization | Department Manager and Employee Manager roles using Django Groups and model permissions |
+| Interface | Bootstrap components and permission-aware navigation |
+| Administration | Django admin panel |
 
 [Read Project Documentation →](week-03-django/main-project/README.md)
 
@@ -208,7 +245,7 @@ Real screenshots of the application will be displayed here.
 
 **04 — Additional Application Screens**
 
-Will Add further screenshots here as the project evolves.
+Further screenshots will be added as the project evolves.
 
 ---
 
@@ -244,13 +281,18 @@ pseb-web-engineering-weekly-tasks/
 │   └── main-project/
 │       └── education-management-system/
 │
-└── week-04-django-forms-and-security/
+├── week-04-django-forms-and-security/
+│   ├── README.md
+│   ├── lecture-04-forms-security-and-dynamic-content/
+│   │   ├── notes/
+│   │   ├── activities/
+│   │   └── resources/
+│   └── assignments/
+│
+└── week-05-authentication-and-static-files/
     ├── README.md
-    ├── lecture-04-forms-security-and-dynamic-content/
-    │   ├── notes/
-    │   ├── activities/
-    │   └── resources/
-    └── assignments/
+    └── lecture-05-authentication-and-static-files/
+        └── notes/
 ```
 
 ## How to Navigate
@@ -283,6 +325,8 @@ flowchart TD
 - Improve Python programming and problem-solving skills.
 - Understand relational databases and SQL.
 - Develop functional applications using Django.
+- Implement authentication and permission-based access control.
+- Understand static files, media files and secure file handling.
 - Write maintainable and readable code.
 - Maintain professional documentation and version control practices.
 
