@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import Department, Employee
+from .models import Department, Employee, Assignment
+
 
 
 @admin.register(Department)
@@ -13,3 +14,9 @@ class EmployeeAdmin(admin.ModelAdmin):
     list_display = ('name', 'email', 'designation', 'department', 'salary')
     list_filter = ('department', 'designation')
     search_fields = ('name', 'email')
+
+@admin.register(Assignment)
+class AssignmentAdmin(admin.ModelAdmin):
+    list_display = ('title', 'created_at')
+    search_fields = ('title', 'description')
+    filter_horizontal = ('assigned_employees',)

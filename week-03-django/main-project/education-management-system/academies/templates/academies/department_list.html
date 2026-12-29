@@ -16,7 +16,9 @@
         <span class="badge bg-primary-subtle text-primary fs-6 px-3 py-2">
             {{ departments.count }} Departments
         </span>
-        <a href="{% url 'department_create' %}" class="btn btn-primary fw-semibold px-3 py-2">
+
+        <a href="{% url 'department_create' %}"
+           class="btn btn-primary fw-semibold px-3 py-2">
             + Add Department
         </a>
     </div>
@@ -43,34 +45,46 @@
 
                 <thead class="table-light">
                     <tr>
-                        <th>#</th>
+                        <th class="ps-4">#</th>
+                        <th>Logo</th>
                         <th>Department Name</th>
                         <th>Description</th>
                         <th>Created At</th>
-                        <th class="text-center">Actions</th>
+                        <th class="text-center pe-4">Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     {% for department in departments %}
                     <tr>
-                        <td class="text-secondary">
+                        <td class="text-secondary ps-4">
                             {{ forloop.counter }}
+                        </td>
+
+                        <td>
+                            <div class="department-logo">
+                                {% if department.logo %}
+                                    <img src="{{ department.logo.url }}"
+                                         alt="{{ department.name }} logo">
+                                {% else %}
+                                    <i class="bi bi-building"></i>
+                                {% endif %}
+                            </div>
                         </td>
 
                         <td class="fw-semibold">
                             {{ department.name }}
                         </td>
 
-                        <td class="text-secondary">
+                        <td class="text-secondary department-description">
                             {{ department.description }}
                         </td>
 
-                        <td class="text-secondary">
+                        <td class="text-secondary text-nowrap">
                             {{ department.created_at|date:"d M Y" }}
                         </td>
 
-                        <td>
+                        <td class="pe-4">
                             <div class="d-flex justify-content-center gap-2">
                                 <a href="{% url 'department_edit' department.pk %}"
                                    class="btn btn-sm btn-outline-primary">
@@ -87,9 +101,12 @@
 
                     {% empty %}
                     <tr>
-                        <td colspan="5" class="text-center py-5 text-secondary">
+                        <td colspan="6" class="text-center py-5 text-secondary">
+                            <i class="bi bi-building fs-1 d-block mb-3"></i>
                             <p class="mb-2">No departments have been added yet.</p>
-                            <a href="{% url 'department_create' %}" class="btn btn-sm btn-primary">
+
+                            <a href="{% url 'department_create' %}"
+                               class="btn btn-sm btn-primary">
                                 + Add Your First Department
                             </a>
                         </td>
@@ -101,5 +118,40 @@
         </div>
     </div>
 </div>
+
+<style>
+    .department-logo {
+        width: 64px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8f9fc;
+        border: 1px solid #e9edf3;
+        border-radius: 12px;
+        padding: 5px;
+        overflow: hidden;
+        color: #8b95a5;
+        font-size: 25px;
+        flex-shrink: 0;
+    }
+
+    .department-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+    .department-description {
+        min-width: 180px;
+        max-width: 350px;
+    }
+
+    .department-table th,
+    .department-table td {
+        vertical-align: middle;
+    }
+</style>
 
 {% endblock %}
