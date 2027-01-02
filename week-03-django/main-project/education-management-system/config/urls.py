@@ -11,6 +11,8 @@ urlpatterns = [
 
     # Application routes
     path('', include('academies.urls')),
+
+    path('api/', include('api.urls')),
 ]
 
 # Serve uploaded media files during development
