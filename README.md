@@ -364,7 +364,6 @@ Django authentication, Groups and model permissions are used to protect applicat
 | PUT | `/api/employees/1/` | Update an employee |
 | DELETE | `/api/employees/1/` | Delete an employee |
 
-*Replace `1` with an existing database record ID.*
 
 ### Project Documentation
 
